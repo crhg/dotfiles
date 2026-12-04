@@ -25,7 +25,6 @@ if [ -z "$PATH_SET" ]; then
         ~/.local/share/mise/shims
         ~/.local/bin
         ~/bin
-        ~/vendor/bin
 
         # Language package managers
         ~/.cargo/bin        # Rust
