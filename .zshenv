@@ -1,9 +1,7 @@
 #zshenv_t0=$(print -P %D{%s.%10.})
 
-CCL_DEFAULT_DIRECTORY=$HOME/ccl
-export CCL_DEFAULT_DIRECTORY
-
 # path設定はzshenvで行うように統一する
+
 # macは/etc/zprofileでpathを上書きするので読み込みを抑止
 case $OSTYPE in
     darwin*)
