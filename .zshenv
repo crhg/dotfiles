@@ -5,6 +5,10 @@
 # macは/etc/zprofileでpathを上書きするので読み込みを抑止
 case $OSTYPE in
     darwin*)
+        # restore_global_rcsは .zprofileでGLOBAL_RCSを戻すフラグ
+        # (読込を抑止したいのは/etc/zprofileだけであるので他には影響しないようにしたい)
+        # -o LOGINでzprofileが読み込まれるログインシェルであることを確認
+        # はじめからGLOBAL_RCSが設定されてないときは何もしない(そうしないとGLOBAL_RCSが設定されてしまう)
         if [[ -o LOGIN && -o GLOBAL_RCS ]]; then
             unsetopt GLOBAL_RCS
             restore_global_rcs=1
@@ -31,6 +35,7 @@ if [ -z "$PATH_SET" ]; then
         ~/go/bin            # Go
         ~/.cabal/bin        # Haskell
         ~/.ghcup/bin        # GHC / Haskell toolchain
+        ~/.laravel/bin      # Laravel
 
         # Package manager overrides
         /opt/homebrew/bin
