@@ -141,18 +141,6 @@ __zshrc::debug_print dot
 
 fpath=(~/myfuncs $fpath)
 
-typeset -U manpath MANPATH
-manpath=(
-    /opt/local/share/man
-    /usr/local/share/man
-    /usr/share/man
-    $manpath
-)
-manpath=(
-        # allow directories only (-/)
-        # reject world-writable directories (^W)
-    ${^manpath}(N-/^W)
-)
 
 __zshrc::debug_print manpath
 # antidote

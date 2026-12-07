@@ -1,5 +1,9 @@
 #zshenv_t0=$(print -P %D{%s.%10.})
 
+typeset -TU PATH path
+typeset -TU MANPATH manpath
+typeset -TU INFOPATH infopath
+
 # path設定はzshenvで行うように統一する
 
 # macは/etc/zprofileでpathを上書きするので読み込みを抑止
@@ -16,7 +20,6 @@ case $OSTYPE in
         ;;
 esac
 
-typeset -U path PATH
 if [ -z "$PATH_SET" ]; then
 
     # macの/etc/zprofileから内容を移動
@@ -39,6 +42,7 @@ if [ -z "$PATH_SET" ]; then
 
         # Package manager overrides
         /opt/homebrew/bin
+        /opt/homebrew/sbin
 
         # Existing system PATH
         $path
