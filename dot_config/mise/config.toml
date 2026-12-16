@@ -1,0 +1,10 @@
+[tools]
+atuin = "latest"
+chezmoi = "2.75.0"
+go = "latest"
+neovim = "latest"
+node = "24"
+"npm:@openai/codex" = "latest"
+
+[settings.self_update]
+auto = true
