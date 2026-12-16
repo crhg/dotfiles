@@ -1,6 +1,7 @@
 #zshenv_t0=$(print -P %D{%s.%10.})
 
 typeset -TU PATH path
+typeset -TU FPATH fpath
 typeset -TU MANPATH manpath
 typeset -TU INFOPATH infopath
 
