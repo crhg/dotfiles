@@ -236,7 +236,14 @@ phan() { docker run -v $PWD:/mnt/src --rm -u "$(id -u):$(id -g)" cloudflare/phan
 
 # ocaml
 alias ocaml='rlwrap ocaml'
-test -r ~/.opam/opam-init/init.zsh && . ~/.opam/opam-init/init.zsh > /dev/null 2> /dev/null || true
+if [[ -r ~/.opam/opam-init/init.zsh ]]; then
+  . ~/.opam/opam-init/init.zsh > /dev/null 2> /dev/null
+
+  # opamのenv hookがpathの先頭をとるので再定義
+  _opam_env_hook() {
+      eval $(opam env --shell=zsh --inplace-path --readonly 2> /dev/null);
+  }
+fi
 __zshrc::debug_print ocaml
 
 # sail
