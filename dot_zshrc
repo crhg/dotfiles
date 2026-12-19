@@ -228,12 +228,6 @@ alias amesh='docker run -e TERM_PROGRAM --rm otiai10/amesh'
 # zargs
 autoload -U zargs
 
-# phpstan
-alias phpstan='docker run -v $PWD:/app --rm phpstan/phpstan'
-
-# phan
-phan() { docker run -v $PWD:/mnt/src --rm -u "$(id -u):$(id -g)" cloudflare/phan:latest $@; return $? }
-
 # ocaml
 alias ocaml='rlwrap ocaml'
 if [[ -r ~/.opam/opam-init/init.zsh ]]; then
@@ -245,9 +239,6 @@ if [[ -r ~/.opam/opam-init/init.zsh ]]; then
   }
 fi
 __zshrc::debug_print ocaml
-
-# sail
-alias sail='bash vendor/bin/sail'
 
 # mise
 if (( $+commands[mise] )); then
