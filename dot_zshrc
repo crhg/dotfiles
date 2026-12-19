@@ -249,9 +249,6 @@ __zshrc::debug_print ocaml
 # sail
 alias sail='bash vendor/bin/sail'
 
-# less
-alias less='less -R'
-
 # mise
 if (( $+commands[mise] )); then
     eval "$(mise activate zsh)"
