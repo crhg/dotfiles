@@ -151,17 +151,11 @@ unset _zsh_plugins_cache_tmp
 unset _zshrc_dir _zsh_plugins_file _zsh_plugins_cache
 __zshrc::debug_print antidote
 
-# 補完の初期化
-autoload -Uz compinit
-compinit
-
 # zsh-history-substring-searchのキーバインド
 if whence history-substring-search-up > /dev/null; then
     bindkey -M emacs '^P' history-substring-search-up
     bindkey -M emacs '^N' history-substring-search-down
 fi
-
-__zshrc::debug_print compinit
 
 # atuin
 # Ctrl-R と ↑ で履歴を検索する。通常の zsh 履歴も残すため、Atuin 未導入時も従来どおり動作する。

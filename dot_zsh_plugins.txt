@@ -1,4 +1,5 @@
 # antidote bundle definitions.  Keep syntax highlighting last.
+mattmc3/ez-compinit
 zsh-users/zsh-completions
 zsh-users/zsh-history-substring-search
 crhg/enhancd path:init.sh
