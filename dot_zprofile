@@ -29,10 +29,9 @@ if [[ -n "${WSL_DISTRO_NAME:-}" ]]; then
 fi
 
 export PAGER=less
-export EDITOR=vim
 
 if (( $+commands[nvim] )); then
     export EDITOR=nvim
-else
+elif (( $+commands[vim] )); then
     export EDITOR=vim
 fi
