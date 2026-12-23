@@ -27,3 +27,12 @@ if [[ -n "${WSL_DISTRO_NAME:-}" ]]; then
         eval "$(keychain --eval --quiet --nogui ~/.ssh/id_rsa)"
     fi
 fi
+
+export PAGER=less
+export EDITOR=vim
+
+if (( $+commands[nvim] )); then
+    export EDITOR=nvim
+else
+    export EDITOR=vim
+fi
